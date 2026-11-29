@@ -24,7 +24,7 @@ class 파생상품검색(KrxWebIo):
         KRDRVOPKQI         KOSDAQ150 Option
         KRDRVFUXI3           KRX300 Futures
         KRDRVFUVKI          V-KOSPI Futures
-        KRDRVFUXAT     Secotr Index Futures
+        KRDRVFUXAT     Sector Index Futures
         KRDRVFUBM3             KTB3 Futures
         KRDRVFUBM5             KTB5 Futures
         KRDRVFUBMA            KTB10 Futures
@@ -80,7 +80,7 @@ class 전종목기본정보(KrxWebIo):
         ):
             # Single Stock Futures
             # Single Stock Options
-            # Secotr Index Futures
+            # Sector Index Futures
             subProdId = str(prodId)
 
             result = self.read(prodId=prodId, subProdId=subProdId, csvslx_isNo=False)
