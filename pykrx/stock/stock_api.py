@@ -2,6 +2,7 @@ import datetime
 import functools
 import inspect
 import re
+import warnings
 from typing import overload
 
 import pandas as pd
@@ -319,10 +320,10 @@ def get_market_cap(*args, **kwargs):
 
         특정 일자의 전종목 시가총액 조회
 
-        date      (str           ): 조회 일자 (YYYYMMDD)
-        market    (str , optional): 조회 시장 (KOSPI/KOSDAQ/KONEX/ALL)
-        ascending (bool, optional): 정렬 기준.
-        prev      (bool, optional): 휴일일 경우 이전/이후 영업일 선택
+        date        (str           ): 조회 일자 (YYYYMMDD)
+        market      (str , optional): 조회 시장 (KOSPI/KOSDAQ/KONEX/ALL)
+        ascending   (bool, optional): 정렬 기준.
+        alternative (bool, optional): 휴일일 경우 이전 영업일 선택 여부
 
     Returns:
         DataFrame:
@@ -396,7 +397,11 @@ def get_market_cap_by_date(
 
 @market_valid_check()
 def get_market_cap_by_ticker(
-    date, market: str = "ALL", acending: bool = False, alternative: bool = False
+    date,
+    market: str = "ALL",
+    ascending: bool = False,
+    alternative: bool = False,
+    acending: bool | None = None,
 ) -> DataFrame:
     """티커별로 정렬된 시가총액
 
@@ -405,6 +410,7 @@ def get_market_cap_by_ticker(
         market      (str , optional): 조회 시장 (KOSPI/KOSDAQ/KONEX/ALL)
         ascending   (bool, optional): 정렬 기준.
         alternative (bool, optional): 휴일일 경우 이전 영업일 선택 여부
+        acending    (bool, optional): deprecated. ascending을 사용하세요.
 
     Returns:
         DataFrame :
@@ -420,16 +426,24 @@ def get_market_cap_by_ticker(
             207940  829000   54850785000000    182864   149889473000    66165000
     """  # pylint: disable=line-too-long # noqa: E501
 
+    if acending is not None:
+        warnings.warn(
+            "'acending' is deprecated; use 'ascending' instead.",
+            DeprecationWarning,
+            stacklevel=2,
+        )
+        ascending = acending
+
     if isinstance(date, datetime.date):
         date = krx.datetime2string(date)
 
     date = date.replace("-", "")
 
-    df = krx.get_market_cap_by_ticker(date, market, acending)
+    df = krx.get_market_cap_by_ticker(date, market, ascending)
     holiday = (df[["종가", "시가총액", "거래량", "거래대금"]] == 0).all(axis=None)
     if holiday and alternative:
         target_date = get_nearest_business_day_in_a_week(date=date, prev=True)
-        df = krx.get_market_cap_by_ticker(target_date, market, acending)
+        df = krx.get_market_cap_by_ticker(target_date, market, ascending)
     return df
 
 
