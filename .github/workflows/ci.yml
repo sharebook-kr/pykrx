@@ -20,20 +20,22 @@ jobs:
       uses: actions/setup-python@v5
       with:
         python-version: '3.11'
-        cache: 'pip'
+
+    - name: Set up uv
+      uses: astral-sh/setup-uv@v10.4.0
+      with:
+        version: '0.7.19'
 
     - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        pip install ruff
+      run: uv sync --locked --extra dev
 
     - name: Check linting with Ruff
       run: |
-        ruff check --config pyproject.toml .
+        uv run --locked ruff check --config pyproject.toml .
 
     - name: Check formatting with Ruff
       run: |
-        ruff format --check --config pyproject.toml .
+        uv run --locked ruff format --check --config pyproject.toml .
 
   # Push: auto-fix and commit
   lint-fix:
@@ -49,20 +51,22 @@ jobs:
       uses: actions/setup-python@v5
       with:
         python-version: '3.11'
-        cache: 'pip'
+
+    - name: Set up uv
+      uses: astral-sh/setup-uv@v10.4.0
+      with:
+        version: '0.7.19'
 
     - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        pip install ruff
+      run: uv sync --locked --extra dev
 
     - name: Run Ruff linting with auto-fix
       run: |
-        ruff check --fix --config pyproject.toml .
+        uv run --locked ruff check --fix --config pyproject.toml .
 
     - name: Run Ruff formatting
       run: |
-        ruff format --config pyproject.toml .
+        uv run --locked ruff format --config pyproject.toml .
 
     - name: Commit and push changes
       uses: stefanzweifel/git-auto-commit-action@v5
