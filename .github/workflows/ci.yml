@@ -31,11 +31,11 @@ jobs:
 
     - name: Check linting with Ruff
       run: |
-        uv run --locked ruff check --config pyproject.toml .
+        uv run --locked --extra dev ruff check --config pyproject.toml .
 
     - name: Check formatting with Ruff
       run: |
-        uv run --locked ruff format --check --config pyproject.toml .
+        uv run --locked --extra dev ruff format --check --config pyproject.toml .
 
   # Push: auto-fix and commit
   lint-fix:
@@ -62,11 +62,11 @@ jobs:
 
     - name: Run Ruff linting with auto-fix
       run: |
-        uv run --locked ruff check --fix --config pyproject.toml .
+        uv run --locked --extra dev ruff check --fix --config pyproject.toml .
 
     - name: Run Ruff formatting
       run: |
-        uv run --locked ruff format --config pyproject.toml .
+        uv run --locked --extra dev ruff format --config pyproject.toml .
 
     - name: Commit and push changes
       uses: stefanzweifel/git-auto-commit-action@v5
