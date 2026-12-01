@@ -4,13 +4,13 @@
 
 1) 지원하는 Python
 
-- 프로젝트 최소 요구: `Python >= 3.10` (pyproject.toml 기준)
+- 프로젝트 최소 요구: `Python >= 3.11` (pyproject.toml 기준)
 - 권장 개발 버전: `3.11`
 
 2) 로컬 개발 환경 설정 (권장)
 
 ```bash
-python3.10 -m venv .venv
+python3.11 -m venv .venv
 source .venv/bin/activate  # macOS / Linux
 # Windows (PowerShell): .venv\Scripts\Activate.ps1
 pip install -e .[dev]
@@ -65,7 +65,7 @@ ruff format --config pyproject.toml .          # 포맷 적용
 
 5) CI 매트릭스
 
-- CI는 Python 3.10 ~ 3.14 범위에서 린트/테스트를 수행합니다 (`.github/workflows/ci.yml` 확인).
+- CI는 Python 3.11 ~ 3.14 범위에서 린트/테스트를 수행합니다 (`.github/workflows/ci.yml` 확인).
 - PR을 제출하기 전에 가능하면 로컬에서 `ruff`와 테스트를 실행해 주세요. CI가 자동으로 실행되지만, 로컬 확인은 빠른 피드백과 불필요한 CI 실행을 줄이는 데 도움이 됩니다.
 
 6) 의존성 충돌 주의
