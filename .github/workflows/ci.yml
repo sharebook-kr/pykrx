@@ -84,11 +84,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # 1. Backward compatibility (LTS users)
-          - os: ubuntu-latest
-            python-version: "3.10"
-
-          # 2. Mainstream (most users, cross-platform)
+          # 1. Mainstream (most users, cross-platform)
           - os: ubuntu-latest
             python-version: "3.11"
           - os: macos-latest
@@ -97,7 +93,7 @@ jobs:
           - os: ubuntu-latest
             python-version: "3.12"
 
-          # 3. Latest/future (experimental features / performance)
+          # 2. Latest/future (experimental features / performance)
           - os: ubuntu-latest
             python-version: "3.13"
           - os: ubuntu-latest
