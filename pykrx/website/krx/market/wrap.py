@@ -1301,6 +1301,9 @@ def get_shorting_status_by_date(fromdate, todate, ticker):
     df = df.set_index("날짜")
     df.index = pd.to_datetime(df.index, format="%Y/%m/%d")
 
+    # 2년이 넘는 기간은 나눠서 조회하므로 최신 날짜가 먼저 오도록 정렬한다.
+    df = df.sort_index(ascending=False)
+
     # '-'는 데이터가 집계되지 않은 것을 의미한다.
     # 최근 2일 간의 데이터 ([:2])에서 '-'가 하나는 행의 갯수를 계산함
     idx = (df.iloc[:2] == "-").any(axis=1).sum()

@@ -78,3 +78,31 @@ def test_period_over_two_years(krx_mock, func, target, row, date_key):
     pd.testing.assert_index_equal(
         df.index, pd.bdate_range("20210104", "20231229"), check_names=False, exact=False
     )
+
+
+@pytest.mark.parametrize("fromdate", ["20230102", "20210104"])
+def test_unreported_balance_is_dropped(fromdate):
+    """최근 이틀의 잔고가 미집계("-")면 조회 기간과 관계없이 제외한다"""
+
+    unreported = {"2023/12/28", "2023/12/29"}
+
+    def read(self, **params):
+        days = pd.bdate_range(params["strtDd"], params["endDd"])[::-1]
+        rows = [{"TRD_DD": day.strftime("%Y/%m/%d"), **BY_TICKER} for day in days]
+        for row in rows:
+            if row["TRD_DD"] in unreported:
+                row.update(STR_CONST_VAL1="-", STR_CONST_VAL2="-")
+        return Mock(json=lambda: {"OutBlock_1": rows})
+
+    with (
+        patch.object(Post, "read", read),
+        patch(
+            "pykrx.website.krx.market.wrap.get_stock_ticker_isin",
+            return_value="KR7005930003",
+        ),
+        patch("pykrx.website.krx.krxio.time.sleep"),
+    ):
+        df = stock.get_shorting_status_by_date(fromdate, "20231229", "005930")
+
+    assert df.index[-1] == pd.Timestamp("2023-12-27")
+    assert (df["잔고수량"] == 2000).all()
