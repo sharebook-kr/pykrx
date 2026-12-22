@@ -1153,6 +1153,8 @@ class 업종분류현황(KrxWebIo):
 # -----------------------------------------------------------------------------
 # shorting
 class 개별종목_공매도_종합정보(KrxWebIo):
+    output_key = "OutBlock_1"
+
     @property
     def bld(self):
         return "dbms/MDC/STAT/srt/MDCSTAT30001"
@@ -1186,7 +1188,7 @@ class 개별종목_공매도_종합정보(KrxWebIo):
                     286,846,560,000
         """
         result = self.read(isuCd=isuCd, strtDd=strtDd, endDd=endDd)
-        return DataFrame(result["OutBlock_1"])
+        return DataFrame(result[self.output_key])
 
 
 class 개별종목_공매도_거래_전종목(KrxWebIo):
@@ -1233,6 +1235,8 @@ class 개별종목_공매도_거래_전종목(KrxWebIo):
 
 
 class 개별종목_공매도_거래_개별추이(KrxWebIo):
+    output_key = "OutBlock_1"
+
     @property
     def bld(self):
         return "dbms/MDC/STAT/srt/MDCSTAT30102"
@@ -1267,10 +1271,12 @@ class 개별종목_공매도_거래_개별추이(KrxWebIo):
         """
 
         result = self.read(strtDd=strtDd, endDd=endDd, isuCd=isuCd)
-        return DataFrame(result["OutBlock_1"])
+        return DataFrame(result[self.output_key])
 
 
 class 투자자별_공매도_거래(KrxWebIo):
+    output_key = "OutBlock_1"
+
     @property
     def bld(self):
         return "dbms/MDC/STAT/srt/MDCSTAT30301"
@@ -1325,7 +1331,7 @@ class 투자자별_공매도_거래(KrxWebIo):
         result = self.read(
             strtDd=strtDd, endDd=endDd, inqCondTpCd=inqCondTpCd, mktTpCd=mktTpCd
         )
-        return DataFrame(result["OutBlock_1"])
+        return DataFrame(result[self.output_key])
 
 
 class 공매도_거래상위_50종목(KrxWebIo):
@@ -1451,6 +1457,8 @@ class 전종목_공매도_잔고(KrxWebIo):
 
 
 class 개별종목_공매도_잔고(KrxWebIo):
+    output_key = "OutBlock_1"
+
     @property
     def bld(self):
         return "dbms/MDC/STAT/srt/MDCSTAT30502"
@@ -1485,7 +1493,7 @@ class 개별종목_공매도_잔고(KrxWebIo):
                         331,322,931,525,000    0.09
         """
         result = self.read(strtDd=strtDd, endDd=endDd, isuCd=isuCd)
-        return DataFrame(result["OutBlock_1"])
+        return DataFrame(result[self.output_key])
 
 
 class 기업주요변동사항(KrxWebIo):
