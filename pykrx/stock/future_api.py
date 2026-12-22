@@ -37,7 +37,7 @@ def get_future_ticker_name(ticker: str) -> str:
 
         EURO STOXX50 Futures
     """
-    return krx.get_future_ticker_and_name()
+    return krx.get_future_ticker_and_name().loc[ticker, "name"]
 
 
 def get_future_ohlcv(*args, **kwargs):
