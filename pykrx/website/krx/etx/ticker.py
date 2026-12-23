@@ -43,7 +43,7 @@ class EtxTicker:
         return self.df.loc[ticker, "종목명"]
 
     def get_market(self, ticker) -> str:
-        return self.df.loc[ticker].index["시장"]
+        return self.df.loc[ticker, "시장"]
 
 
 def get_etx_name(ticker):

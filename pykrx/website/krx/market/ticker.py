@@ -110,7 +110,7 @@ class IndexTicker:
         return self.df.loc[ticker, "지수명"]
 
     def get_market(self, ticker):
-        return self.df.loc[ticker].index["시장"]
+        return self.df.loc[ticker, "시장"]
 
 
 if __name__ == "__main__":
