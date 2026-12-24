@@ -1272,6 +1272,18 @@ def get_index_portfolio_deposit_file(date: str, ticker: str) -> list:
 
 # -----------------------------------------------------------------------------
 # shorting
+def _limit_to_two_years(fromdate: str, todate: str) -> str:
+    """조회 기간이 2년(730일)을 넘으면 todate 기준 최근 2년의 시작 일자를 반환
+
+    KRX는 한 번에 2년까지만 조회할 수 있다. 기간을 나눠 조회해 합치면 액면분할
+    등의 전후로 수량 기준이 달라질 수 있으므로 합치지 않는다.
+    """
+    limit = pd.to_datetime(todate) - pd.to_timedelta("730 days")
+    if pd.to_datetime(fromdate) < limit:
+        return limit.strftime("%Y%m%d")
+    return fromdate
+
+
 @dataframe_empty_handler
 def get_shorting_status_by_date(fromdate, todate, ticker):
     """일자별 공매도 종합 현황
@@ -1287,6 +1299,7 @@ def get_shorting_status_by_date(fromdate, todate, ticker):
     """
 
     isin = get_stock_ticker_isin(ticker)
+    fromdate = _limit_to_two_years(fromdate, todate)
     df = 개별종목_공매도_종합정보().fetch(fromdate, todate, isin)
     df = df[
         [
@@ -1346,6 +1359,7 @@ def get_shorting_trading_value_and_volume_by_date(
             2021-01-05    169  35335669  0.00    14011100  2915618322800  0.00
     """
     isin = get_stock_ticker_isin(ticker)
+    fromdate = _limit_to_two_years(fromdate, todate)
     df = 개별종목_공매도_거래_개별추이().fetch(fromdate, todate, isin)
 
     df = df.set_index("TRD_DD")
@@ -1486,6 +1500,7 @@ def get_shorting_investor_by_date(
     inquery2idx = {"거래량": 1, "거래대금": 2}
     market2idx = {"KOSPI": 1, "KOSDAQ": 2, "KONEX": 6}
 
+    fromdate = _limit_to_two_years(fromdate, todate)
     df = 투자자별_공매도_거래().fetch(
         fromdate, todate, inquery2idx[inquery], market2idx[market]
     )
@@ -1685,6 +1700,7 @@ def get_shorting_balance_by_date(fromdate: str, todate: str, ticker: str) -> Dat
     """  # pylint: disable=line-too-long # noqa: E501
 
     isin = get_stock_ticker_isin(ticker)
+    fromdate = _limit_to_two_years(fromdate, todate)
     df = 개별종목_공매도_잔고().fetch(fromdate, todate, isin)
 
     df = df[
