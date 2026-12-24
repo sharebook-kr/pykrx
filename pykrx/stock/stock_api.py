@@ -1796,6 +1796,8 @@ def get_market_sector_classifications(date: str, market: str) -> DataFrame:
 def get_shorting_status_by_date(fromdate: str, todate: str, ticker: str) -> DataFrame:
     """공매도 거래량/누적수량/거래대금/누적잔고
 
+    조회 기간이 2년(730일)을 넘으면 종료 일자 기준 최근 2년의 데이터만 반환합니다.
+
     Args:
         fromdate (str): 조회 시작 일자 (YYMMDD)
         todate   (str): 조회 종료 일자 (YYMMDD)
@@ -1915,6 +1917,8 @@ def get_shorting_volume_by_ticker(
 def get_shorting_volume_by_date(fromdate: str, todate: str, ticker: str) -> DataFrame:
     """일자별로 정렬된 공매도 거래량
 
+    조회 기간이 2년(730일)을 넘으면 종료 일자 기준 최근 2년의 데이터만 반환합니다.
+
     Args:
         fromdate (str): 조회 시작 일자 (YYMMDD)
         todate   (str): 조회 종료 일자 (YYMMDD)
@@ -1948,6 +1952,8 @@ def get_shorting_volume_by_date(fromdate: str, todate: str, ticker: str) -> Data
 
 def get_shorting_value_by_date(fromdate: str, todate: str, ticker: str) -> DataFrame:
     """일자별로 정렬된 공매도 거래량
+
+    조회 기간이 2년(730일)을 넘으면 종료 일자 기준 최근 2년의 데이터만 반환합니다.
 
     Args:
         fromdate (str): 조회 시작 일자 (YYMMDD)
@@ -1986,6 +1992,8 @@ def get_shorting_investor_volume_by_date(
 ) -> DataFrame:
     """투자자별 공매도 잔고 수량
 
+    조회 기간이 2년(730일)을 넘으면 종료 일자 기준 최근 2년의 데이터만 반환합니다.
+
     Args:
         fromdate (str          ): 조회 시작 일자 (YYMMDD)
         todate   (str          ): 조회 종료 일자 (YYMMDD)
@@ -2020,6 +2028,8 @@ def get_shorting_investor_value_by_date(
     fromdate: str, todate: str, market: str = "KOSPI"
 ) -> DataFrame:
     """투자자별 공매도 잔고 수량
+
+    조회 기간이 2년(730일)을 넘으면 종료 일자 기준 최근 2년의 데이터만 반환합니다.
 
     Args:
         fromdate (str          ): 조회 시작 일자 (YYMMDD)
@@ -2213,6 +2223,8 @@ def get_shorting_balance_by_ticker(date: str, market: str = "KOSPI") -> DataFram
 
 def get_shorting_balance_by_date(fromdate: str, todate: str, ticker: str) -> DataFrame:
     """일자별로 정렬된 공매도 잔고 현황
+
+    조회 기간이 2년(730일)을 넘으면 종료 일자 기준 최근 2년의 데이터만 반환합니다.
 
     Args:
         fromdate (str): 조회 시작 일자 (YYMMDD)

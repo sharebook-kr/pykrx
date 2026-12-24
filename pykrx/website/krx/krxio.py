@@ -22,10 +22,6 @@ class KrxFutureIo(Get):
 
 
 class KrxWebIo(Post):
-    # 응답 JSON에서 데이터 목록이 담긴 키. 2년이 넘는 기간을 나눠 조회한 뒤
-    # 결과를 합칠 때 사용한다.
-    output_key = "output"
-
     def read(self, **params):
         params.update(bld=self.bld)
         if "strtDd" in params and "endDd" in params:
@@ -43,7 +39,7 @@ class KrxWebIo(Post):
                 if result is None:
                     result = resp.json()
                 else:
-                    result[self.output_key] += resp.json()[self.output_key]
+                    result["output"] += resp.json()["output"]
 
                 # 초당 2년 데이터 조회
                 time.sleep(1)
@@ -54,7 +50,7 @@ class KrxWebIo(Post):
                 resp = super().read(**params)
 
                 if result is not None:
-                    result[self.output_key] += resp.json()[self.output_key]
+                    result["output"] += resp.json()["output"]
                 else:
                     result = resp.json()
             return result

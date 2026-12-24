@@ -49,7 +49,6 @@ def krx_mock():
             "pykrx.website.krx.market.wrap.get_stock_ticker_isin",
             return_value="KR7005930003",
         ),
-        patch("pykrx.website.krx.krxio.time.sleep"),
     ]
     for patcher in patchers:
         patcher.start()
@@ -74,10 +73,20 @@ def test_period_over_two_years(krx_mock, func, target, row, date_key):
 
     df = func("20210104", "20231229", target)
 
-    assert len(requests) == 2
+    # 종료 일자 기준 최근 2년만 한 번에 조회한다.
+    assert requests == [("20211229", "20231229")]
     pd.testing.assert_index_equal(
-        df.index, pd.bdate_range("20210104", "20231229"), check_names=False, exact=False
+        df.index, pd.bdate_range("20211229", "20231229"), check_names=False, exact=False
     )
+
+
+@pytest.mark.parametrize("fromdate", ["20211229", "20230102"])
+def test_period_within_two_years_is_unchanged(krx_mock, fromdate):
+    requests = krx_mock(BY_TICKER)
+
+    stock.get_shorting_volume_by_date(fromdate, "20231229", "005930")
+
+    assert requests == [(fromdate, "20231229")]
 
 
 @pytest.mark.parametrize("fromdate", ["20230102", "20210104"])
@@ -100,7 +109,6 @@ def test_unreported_balance_is_dropped(fromdate):
             "pykrx.website.krx.market.wrap.get_stock_ticker_isin",
             return_value="KR7005930003",
         ),
-        patch("pykrx.website.krx.krxio.time.sleep"),
     ):
         df = stock.get_shorting_status_by_date(fromdate, "20231229", "005930")
 
