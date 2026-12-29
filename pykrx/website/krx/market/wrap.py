@@ -475,9 +475,9 @@ def get_exhaustion_rates_of_foreign_investment_by_date(
         {
             "상장주식수": np.int64,
             "보유수량": np.int64,
-            "지분율": np.float16,
+            "지분율": np.float64,
             "한도수량": np.int64,
-            "한도소진률": np.float16,
+            "한도소진률": np.float64,
         }
     )
     df = df.set_index("날짜")
@@ -530,9 +530,9 @@ def get_exhaustion_rates_of_foreign_investment_by_ticker(
         {
             "상장주식수": np.int64,
             "보유수량": np.int64,
-            "지분율": np.float16,
+            "지분율": np.float64,
             "한도수량": np.int64,
-            "한도소진률": np.float16,
+            "한도소진률": np.float64,
         }
     )
     df = df.set_index("티커")
