@@ -60,32 +60,11 @@ pytest -v
 - 모든 설정은 `pyproject.toml`에서 관리됩니다
 - VS Code 사용 시: `ruff` 익스텐션 설치하면 저장 시 자동 포맷 적용
 
-### 1.3 환경변수 설정 (Required Environment Variables)
+### 1.3 KRX 로그인 및 이용수칙
 
-KRX 로그인이 필요한 API를 사용하려면 아래 두 환경변수를 **반드시** 설정해야 합니다.
+2026-12-25부터 KRX Data Marketplace의 통계 화면은 회원가입·로그인 없이 조회할 수 있습니다. pykrx도 더 이상 로그인하지 않으므로 `KRX_ID`, `KRX_PW` 환경변수는 **필요하지 않으며**, 설정되어 있어도 사용하지 않습니다.
 
-| 변수명 | 필수 여부 | 설명 |
-|--------|-----------|------|
-| `KRX_ID` | **필수** | KRX(한국거래소) 회원 로그인 ID |
-| `KRX_PW` | **필수** | KRX(한국거래소) 회원 로그인 비밀번호 |
-
-환경변수가 설정되지 않으면 KRX 로그인이 실패하고 인증이 필요한 데이터를 조회할 수 없습니다.
-
-```bash
-# macOS / Linux
-export KRX_ID="your_krx_id"
-export KRX_PW="your_krx_password"
-
-# Windows (PowerShell)
-$env:KRX_ID="your_krx_id"
-$env:KRX_PW="your_krx_password"
-
-# Windows (Command Prompt)
-set KRX_ID=your_krx_id
-set KRX_PW=your_krx_password
-```
-
-> **참고:** `.env` 파일을 사용하는 경우 `python-dotenv` 등을 활용해 로드하세요. `.env` 파일은 절대 버전 관리(git)에 포함하지 마세요.
+> **주의:** KRX는 [이용수칙](https://data.krx.co.kr/contents/MDC/MAIN/main/index.cmd)과 [이용약관](https://data.krx.co.kr/contents/MDC/INFO/informationController/MDCINFO003.cmd)에서 화면과 데이터의 자동 수집(크롤링 등) 및 무단 복제·배포를 금지하며, 위반 시 이용이 제한될 수 있다고 안내합니다. 사용 전에 이용 조건을 직접 확인하세요.
 
 ### 지원 Python 버전
 
