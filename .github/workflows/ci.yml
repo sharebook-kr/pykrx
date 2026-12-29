@@ -114,9 +114,6 @@ jobs:
         pip install -e .[dev]
 
     - name: Run tests with pytest
-      env:
-        KRX_ID: ${{ secrets.KRX_ID }}
-        KRX_PW: ${{ secrets.KRX_PW }}
       run: |
         pytest -v --cov=pykrx --cov-report=xml --cov-report=term
 
@@ -148,9 +145,6 @@ jobs:
         pip install -e .[dev]
 
     - name: Run tests with pytest
-      env:
-        KRX_ID: ${{ secrets.KRX_ID }}
-        KRX_PW: ${{ secrets.KRX_PW }}
       run: |
         pytest -v --cov=pykrx --cov-report=xml --cov-report=term
 

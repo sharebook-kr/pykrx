@@ -160,8 +160,6 @@ def init_singletons(tmp_path_factory):
     _vcr.register_matcher("uri_ignore_dates", uri_without_dates)
     _vcr.register_matcher("body_ignore_dates", form_body_matcher)
 
-    # Use plain requests inside VCR context so cassettes (recorded without auth)
-    # match correctly on all platforms including Windows.
     original_session = _webio.get_session()
     _webio.set_session(None)
     try:
