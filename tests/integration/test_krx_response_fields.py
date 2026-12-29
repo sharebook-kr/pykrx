@@ -4,6 +4,7 @@ import pytest
 from pandas import DataFrame
 
 from pykrx import stock
+from pykrx.website.krx.etx import ticker as etx_ticker
 from pykrx.website.krx.etx import wrap as etx_wrap
 from pykrx.website.krx.market import wrap as market_wrap
 
@@ -60,3 +61,31 @@ def test_etf_investor_trading_accepts_both_name_fields(monkeypatch, name_field):
     df = stock.get_etf_trading_volume_and_value("20261221", "20261228", "069500")
 
     assert df.loc["보험"].tolist() == [1468568, 510608, -957960, 30, 10, -20]
+
+
+def test_etf_listed_in_elw_response_is_only_an_etf(monkeypatch):
+    def respond(name, rows):
+        df = DataFrame(rows, columns=["ISU_CD", "ISU_SRT_CD", "ISU_ABBRV", "LIST_DD"])
+        cls = getattr(etx_ticker, name)
+        monkeypatch.setattr(cls, "fetch", lambda self: df)
+
+    etf = ["KR70192L0007", "0192L0", "레버리지 ETF", "2026/05/27"]
+    etn = ["KRG580000740", "580074", "샘플 ETN", "2026/01/02"]
+    elw = ["KRA581111111", "58J111", "샘플 ELW", "2026/01/02"]
+    respond("ETF_전종목기본종목", [etf])
+    respond("ETN_전종목기본종목", [etn])
+    respond("ELW_전종목기본종목", [etf, etf, etn, elw])
+
+    # object.__new__ bypasses the singleton shared with the other tests.
+    instance = object.__new__(etx_ticker.EtxTicker)
+    instance.df = instance._get_tickers()
+
+    assert instance.get_ticker("ELW", "20261228") == ["58J111"]
+    assert instance.get_market("0192L0") == "ETF"
+    assert instance.get_market("580074") == "ETN"
+    assert instance.get_name("0192L0") == "레버리지 ETF"
+
+
+def test_stock_major_changes_warns_and_returns_empty():
+    with pytest.warns(UserWarning, match="no longer provides"):
+        assert stock.get_stock_major_changes("005930").empty

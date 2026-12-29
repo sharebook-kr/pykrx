@@ -16,7 +16,6 @@ from pykrx.website.krx.market.core import (
     개별지수시세,
     공매도_거래상위_50종목,
     공매도_잔고상위_50종목,
-    기업주요변동사항,
     업종분류현황,
     외국인보유량_개별추이,
     외국인보유량_전종목,
@@ -1702,43 +1701,6 @@ def get_shorting_balance_by_date(fromdate: str, todate: str, ticker: str) -> Dat
             "비중": np.float32,
         }
     )
-    return df.sort_index()
-
-
-@dataframe_empty_handler
-def get_stock_major_changes(ticker: str) -> DataFrame:
-    """기업 주요 변동사항
-
-    Args:
-        ticker   (str): 조회 종목 티커
-
-    Returns:
-
-        DataFrame:
-
-            >> get_stock_major_changes("005930")
-    """
-
-    isin = get_stock_ticker_isin(ticker)
-    df = 기업주요변동사항().fetch(isin)
-
-    df.columns = [
-        "날짜",
-        "상호변경전",
-        "상호변경후",
-        "업종변경전",
-        "업종변경후",
-        "액면변경전",
-        "액면변경후",
-        "대표이사변경전",
-        "대표이사변경후",
-    ]
-    df = df.set_index("날짜")
-    df = df.replace(r"[^-\w\.]", "", regex=True)
-    df[["액면변경전", "액면변경후"]] = df[["액면변경전", "액면변경후"]].replace("", 0)
-    df = df.replace("", "-")
-    df.index = pd.to_datetime(df.index, format="%Y/%m/%d")
-    df = df.astype({"액면변경전": np.int16})
     return df.sort_index()
 
 

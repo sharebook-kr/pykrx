@@ -2844,28 +2844,24 @@ def get_etf_trading_volume_and_value(
 
 
 def get_stock_major_changes(ticker: str) -> DataFrame:
-    """기업 주요 변동사항
+    """기업 주요 변동사항 (KRX 제공 중단)
+
+    KRX가 원본 화면을 폐지해 더 이상 조회할 수 없습니다. 경고를 내고 항상 빈
+    DataFrame을 반환합니다. 빈 결과가 변동사항이 없다는 뜻은 아닙니다.
 
     Args:
         ticker   (str): 조회 종목 티커
 
     Returns:
-
-        DataFrame:
-
-            >> get_stock_major_changes("005930")
-
-                            상호변경전     상호변경후    업종변경전   업종변경후  액면변경전 액면변경후                             대표이사변경전                                            대표이사변경후
-            날짜
-            1975-06-11        -        삼성전자공업주         -           -           0          0                                     -                                                          -
-            1979-03-13        -               -               -           -        1000        500                                     -                                                          -
-            1984-03-23  삼성전자공업주     삼성전자주         -           -           0          0                                     -                                                          -
-            1987-01-05        -               -               -           -         500       5000                                     -                                                          -
-            2000-01-20        -               -               -           -           0          0                    이건희윤종용이윤우이학수진대제문병대                        이건희윤종용이윤우이학수진대제최도석이상현임형규
-            2001-03-21        -               -               -           -           0          0    이건희윤종용이윤우이학수진대제최도석이상현임형규이기태이상완황창규한용외           이건희윤종용이학수이윤우진
-    """  # pylint: disable=line-too-long # noqa: E501
-
-    return krx.get_stock_major_changes(ticker)
+        DataFrame: 빈 DataFrame
+    """
+    warnings.warn(
+        "KRX no longer provides major company changes; "
+        "get_stock_major_changes() always returns an empty DataFrame.",
+        UserWarning,
+        stacklevel=2,
+    )
+    return DataFrame()
 
 
 def get_market_ohlcv_by_market(market: str):
