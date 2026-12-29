@@ -692,6 +692,8 @@ class TestStockExhaustionRatesOfForeignInvestmentByTickerTest:
             "20210118", "KOSPI", True
         )
         assert len(df) == 18
+        assert df.loc["030200"]["지분율"] == pytest.approx(43.90)
+        assert df.loc["030200"]["한도소진률"] == pytest.approx(89.58)
 
 
 class TestStockExhaustionRatesOfForeignInvestmentByDateTest:
@@ -701,6 +703,8 @@ class TestStockExhaustionRatesOfForeignInvestmentByDateTest:
             "20200120", "20200120", "005930"
         )
         assert len(df) == 1
+        assert df.iloc[0]["지분율"] == pytest.approx(57.15)
+        assert df.iloc[0]["한도소진률"] == pytest.approx(57.15)
 
 
 class TestMarketOhlcvByMarket:
