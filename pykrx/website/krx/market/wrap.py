@@ -1166,13 +1166,13 @@ def get_index_fundamental_by_ticker(date: str, market: str = "KOSPI") -> DataFra
 
             > get_index_fundamental_by_ticker("20211129", "KRX")
 
-                          종가   등락률       PER 선행PER      PBR   배당수익률
+                          종가   등락률       PER      PBR   배당수익률
             지수명
-            KRX 300     1753.96  -0.92  13.609375     0.0  1.240234    2.009766
-            KTOP 30    10348.84  -1.20  12.671875     0.0  1.219727    2.330078
-            KRX 100     6045.16  -0.89  13.421875     0.0  1.219727    1.969727
-            KRX 자동차  2030.72  -2.00  11.937500     0.0  0.790039    1.419922
-            KRX 반도체  3649.78  -1.07  21.484375     0.0  2.589844    0.609863
+            KRX 300     1753.96  -0.92  13.609375  1.240234    2.009766
+            KTOP 30    10348.84  -1.20  12.671875  1.219727    2.330078
+            KRX 100     6045.16  -0.89  13.421875  1.219727    1.969727
+            KRX 자동차  2030.72  -2.00  11.937500  0.790039    1.419922
+            KRX 반도체  3649.78  -1.07  21.484375  2.589844    0.609863
 
     """
 
@@ -1184,12 +1184,11 @@ def get_index_fundamental_by_ticker(date: str, market: str = "KOSPI") -> DataFra
             "CLSPRC_IDX",
             "FLUC_RT",
             "WT_PER",
-            "FWD_PER",
             "WT_STKPRC_NETASST_RTO",
             "DIV_YD",
         ]
     ]
-    df.columns = ["지수명", "종가", "등락률", "PER", "선행PER", "PBR", "배당수익률"]
+    df.columns = ["지수명", "종가", "등락률", "PER", "PBR", "배당수익률"]
     df = df.set_index("지수명")
     df = df.replace("^-$", 0, regex=True)
     df = df.replace(",", "", regex=True)
@@ -1199,7 +1198,6 @@ def get_index_fundamental_by_ticker(date: str, market: str = "KOSPI") -> DataFra
             "종가": np.float64,
             "등락률": np.float64,
             "PER": np.float32,
-            "선행PER": np.float32,
             "PBR": np.float32,
             "배당수익률": np.float32,
         }
@@ -1221,13 +1219,13 @@ def get_index_fundamental_by_date(fromdate: str, todate: str, ticker: str) -> Da
 
             > get_index_fundamental_by_date("20211122", "20211129", "5300")
 
-                           종가   등락률     PER  선행PER   PBR  배당수익률
+                           종가   등락률     PER   PBR  배당수익률
             날짜
-            2021-11-22  1832.66    1.92    14.22      0.0  1.30        1.92
-            2021-11-23  1817.75   -0.81    14.10      0.0  1.29        1.94
-            2021-11-24  1815.36   -0.13    14.08      0.0  1.29        1.94
-            2021-11-25  1799.26   -0.89    13.96      0.0  1.28        1.96
-            2021-11-26  1770.31   -1.61    13.73      0.0  1.26        1.99
+            2021-11-22  1832.66    1.92    14.22  1.30        1.92
+            2021-11-23  1817.75   -0.81    14.10  1.29        1.94
+            2021-11-24  1815.36   -0.13    14.08  1.29        1.94
+            2021-11-25  1799.26   -0.89    13.96  1.28        1.96
+            2021-11-26  1770.31   -1.61    13.73  1.26        1.99
     """
 
     df = PER_PBR_배당수익률_개별지수().fetch(fromdate, todate, ticker[0], ticker[1:])

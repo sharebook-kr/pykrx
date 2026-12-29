@@ -452,6 +452,8 @@ def get_indivisual_trading_volume_and_value_by_investor(
         df = ETN_투자자별거래실적_개별종목_기간합계().fetch(fromdate, todate, isin)
 
     df = df[df.columns[1:]]
+    # KRX renamed INVST_NM to INVST_TP_NM in the per-ticker response.
+    df = df.rename(columns={"INVST_TP_NM": "INVST_NM"})
     df = df.set_index("INVST_NM")
     df.columns = pd.MultiIndex.from_product(
         [["거래량", "거래대금"], ["매도", "매수", "순매수"]]
