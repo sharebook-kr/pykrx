@@ -30,7 +30,10 @@ class EtxTicker:
         df = pd.concat([df_etf, df_etn, df_elw])
         df.columns = ["isin", "ticker", "종목명", "상장일", "시장"]
         df = df.replace("/", "", regex=True)
-        return df.set_index("ticker")
+        df = df.set_index("ticker")
+        # KRX's ELW list repeats a row per liquidity provider and also contains
+        # some ETFs/ETNs. Keep the first row, so ETF and ETN win over ELW.
+        return df[~df.index.duplicated()]
 
     def get_ticker(self, market, date) -> list:
         if market == "ALL":
@@ -42,26 +45,17 @@ class EtxTicker:
     def get_name(self, ticker) -> str:
         return self.df.loc[ticker, "종목명"]
 
-    def get_market(self, ticker: str) -> str | pd.Series:
+    def get_market(self, ticker: str) -> str:
         """티커에 해당하는 시장 구분을 반환합니다.
 
         Args:
             ticker (str): 조회할 종목 티커.
 
         Returns:
-            str | pd.Series: 티커가 고유하면 시장 구분 문자열
-                (ETF, ETN, ELW)을 반환합니다.
-                동일 티커가 여러 행에 존재하면 각 행의 시장 구분을
-                담은 Series를 반환하며, 중복 제거 또는 단일 시장
-                선택은 수행하지 않습니다.
+            str: 시장 구분 (ETF, ETN, ELW).
 
         Raises:
-            KeyError: 티커 또는 '시장' 컬럼이 존재하지 않는 경우.
-
-        Notes:
-            실제 조회 데이터에는 동일 티커가 서로 다른 시장에
-            포함될 수 있습니다. 호출부에서 반환 타입을 확인하고
-            중복 결과의 처리 방식을 결정해야 합니다.
+            KeyError: 티커가 존재하지 않는 경우.
         """
         return self.df.loc[ticker, "시장"]
 
